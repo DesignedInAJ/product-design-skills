@@ -11,7 +11,7 @@ First tested release, packaged from the `sketch-to-prototype-v12` snapshot.
 - Narrative, Wireframe and Full fidelity by default, with single-level and subset requests honoured.
 - Mobile and desktop views with step preservation when switching view or fidelity.
 - Browser voice review (Sketch, Record, Use/Draw, Undo, Save ZIP) and OBS ink-log alignment via `scripts/align.py`.
-- Direction exploration guide with the Andora worked example in `assets/study.html`.
+- Direction exploration guide with a neutral worked example in `assets/study.html`: a fictional “Example app” where an organizer adds an event by link or ticketing account. All names, dates and links are invented (example.com). This replaces the home-listing study in the v12 snapshot, including its product name, third-party platform names and sample properties.
 - Review kit output: `flow.json`, PNG boards via `scripts/board.py`, optional single-file assembly via `scripts/assemble.py`.
 
 Compatibility: reads voice review ZIPs and JSON exports produced by v12 and earlier review builds.

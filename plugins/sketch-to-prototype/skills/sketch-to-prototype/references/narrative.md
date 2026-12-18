@@ -10,7 +10,7 @@ On the left, show only the proposed words in reading order. Include the real hea
 
 - Use underlined teal (#006354) verbs as working actions. Use purple (#5738a4) for the field name and editable value with a baseline. Keep native semantics, keyboard focus, descriptive accessible names and inline alerts. Do not prefix these with Action, Input or Fix. No explanatory arrows or outcome descriptions unless they are actual proposed copy.
 - After the page text, use a fine divider and quieter italic notes. Copy intent names the uncertainty a phrase should resolve, the decision it supports or an unanswered question. Image intent describes what a person should recognize, infer or compare and why. Include only meaningful visuals and omit decoration. Associate notes with their source phrase or image slot using IDs for longer pages. Keep notes out of production copy.
-- Keep the host’s assumed thoughts, evidence timestamps, design rationale and unresolved issues out of visible product speech. If a crucial promise appears only in notes or dialogue, improve the page wording where supported or flag the gap without inventing a promise.
+- Keep the user’s assumed thoughts, evidence timestamps, design rationale and unresolved issues out of visible product speech. If a crucial promise appears only in notes or dialogue, improve the page wording where supported or flag the gap without inventing a promise.
 
 ## In conversation
 

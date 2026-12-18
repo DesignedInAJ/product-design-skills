@@ -38,33 +38,35 @@ For a later exploration, reuse the decision frame but vary an untried dimension 
 
 ## Worked example in the bundled study
 
-Question for all three paths — can a host review a home without signing in and correctly describe what has been shared? Test first with a public link, then without one. The demo uses fixtures in all cases.
+The study is a fictional product, “Example app”, that lets an event organizer bring in an existing event, either from a public event page or from a ticketing account. All names, dates and links are invented, and every link uses example.com. Replace this content entirely when adapting Example.jsx; never carry its product, copy or data into a real project.
+
+Question for all three paths — can an organizer add an event without signing in and correctly describe what has been shared? Test first with a public link, then without one. The demo uses fixtures in all cases.
 
 Conversation-first draft and derivation
 
 | Illustrative exchange | Design consequence |
 | --- | --- |
-| Host has the listing open. Guide asks for the link a guest would receive. | Put the editable link on the first page. Remove the platform choice. |
-| Host asks if sign-in is required. Guide explains the preview. | Put “No sign-in needed” before submission. No extra screen. |
-| Host cannot find a link. Guide offers Airbnb access details. | Branch only when asked. Let Back return to the link. |
-| Host manages similar properties. Guide checks distinguishing details. | Confirm with bedroom and guest counts. Preserve a correction path. |
+| Organizer has the event page open. Guide asks for the link attendees receive. | Put the editable link on the first page. Remove the source choice. |
+| Organizer asks if sign-in is required. Guide explains the preview. | Put “No sign-in needed” before submission. No extra screen. |
+| Organizer cannot find a link. Guide offers ticketing account access. | Branch only when asked. Let Back return to the link. |
+| Organizer runs two events with the same name. Guide checks distinguishing details. | Confirm with date and number of places. Preserve a correction path. |
 
 Dimension crossing adapted from Ideonomy
 
-| First evidence shown | Public link | Airbnb access |
+| First evidence shown | Public link | Account access |
 | --- | --- | --- |
 | After user input | Direct request from the conversation | Existing source and access sequence |
-| Before user input | Sample home then link | Sample home then access explanation |
+| Before user input | Sample event then link | Sample event then access explanation |
 
 The bottom row shares one opening, so it becomes one direction with two branches. Compare the alternatives below.
 
 | Direction | Likely advantage | Disconfirming observation |
 | --- | --- | --- |
-| Choose a source | Familiar starting point for a host who expects Airbnb | Host believes the first click will grant access |
-| Conversation first | Shortest direct path when a link is handy | Host leaves to search for a link or misses the alternate route |
-| Sample first | Clear payoff before a request for data | Host thinks Juniper Cottage is their home or misses the next step |
+| Choose a source | Familiar starting point for an organizer who already sells tickets elsewhere | Organizer believes the first click will grant access |
+| Conversation first | Shortest direct path when a link is handy | Organizer leaves to search for a link or misses the alternate route |
+| Sample first | Clear payoff before a request for data | Organizer thinks Lantern Walk is their event or misses the next step |
 
-Test the conversation-first path first with link-ready hosts. Favor the sample opening if the unresolved question is willingness to share. Neither is proven by a prototype walkthrough.
+Test the conversation-first path first with organizers who have a link ready. Favor the sample opening if the unresolved question is willingness to share. Neither is proven by a prototype walkthrough.
 
 ## Sources and adaptations
 

@@ -33,6 +33,8 @@ SECRET_PATTERNS = [re.compile(p) for p in (
     r"AKIA[0-9A-Z]{16}", r"xox[abpr]-[A-Za-z0-9-]{10,}",
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----")]
 MAX_FILE_BYTES = 5 * 1024 * 1024
+# Retired example content and third-party platform names that must not return to a plugin.
+RETIRED_TERMS = re.compile(r"(?i)\b(andora|airbnb|vrbo|booking\.com|casa marina|juniper cottage)\b")
 
 errors, warnings = [], []
 
@@ -133,6 +135,9 @@ def check_files(base):
             for p in SECRET_PATTERNS:
                 if p.search(text):
                     err(f"{rel(f)}: looks like it contains a credential ({p.pattern})")
+            found = sorted({m.group(0) for m in RETIRED_TERMS.finditer(text)})
+            if found:
+                err(f"{rel(f)}: contains retired example content {found}")
 
 
 def changelog_has(plugin, version):

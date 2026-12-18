@@ -9,9 +9,9 @@ const first=modes.narrative?'narrative':modes.wireframe?'wireframe':levels[0]
 const steps=['source','access','link','preview']
 const q=new URLSearchParams(location.hash.slice(1))
 const directions={
- source:{label:'Choose a source',path:[0,1,3],test:'Preview your home without signing in. What have you shared? Try again without a link.'},
- conversation:{label:'Conversation first',path:[0,3],test:'Preview your home without signing in. What have you shared? Try again without a link.'},
- sample:{label:'Sample first',path:[0,2,3],test:'Preview your home without signing in. What have you shared? Try again without a link.'}
+ source:{label:'Choose a source',path:[0,1,3],test:'Add your event without signing in. What have you shared? Try again without a link.'},
+ conversation:{label:'Conversation first',path:[0,3],test:'Add your event without signing in. What have you shared? Try again without a link.'},
+ sample:{label:'Sample first',path:[0,2,3],test:'Add your event without signing in. What have you shared? Try again without a link.'}
 }
 const initial=Object.hasOwn(directions,q.get('direction'))?q.get('direction'):'source'
 const entry=initial==='conversation'&&q.get('screen')==='link'?0:Math.max(0,steps.indexOf(q.get('screen')))
@@ -25,7 +25,7 @@ function Study(){
  const valid=(k,defaultValue)=>{const n=Number(q.get(k));return Number.isInteger(n)&&n>=240&&n<=4096?n:defaultValue}
  const [custom,setCustom]=useState([valid('w',768),valid('h',1024)])
  const [w,h]=device==='mobile'?[393,852]:device==='desktop'?[1440,900]:custom
- const [zoom,setZoom]=useState(false),[host,measure]=useState([innerWidth,innerHeight])
+ const [zoom,setZoom]=useState(false),[win,measure]=useState([innerWidth,innerHeight])
  const sizing=useRef(),scroller=useRef()
  const phone=device==='mobile'
  useEffect(()=>{const resize=()=>measure([innerWidth,innerHeight]);window.addEventListener('resize',resize);return ()=>window.removeEventListener('resize',resize)},[])
@@ -34,12 +34,12 @@ function Study(){
  const direct=dir==='conversation',sample=dir==='sample'
  const plan=directions[dir]
  const [mode,switchMode]=useState(Object.hasOwn(modes,q.get('mode'))?q.get('mode'):first),[history,update]=useState(()=>route(initial,entry,q.get('via')))
- const [error,warn]=useState(false),[url,edit]=useState('https://www.vrbo.com/123456')
+ const [error,warn]=useState(false),[url,edit]=useState('https://tickets.example.com/e/riverside-book-club')
  const step=history.at(-1),heading=useRef(),previous=useRef(0)
  const link=history.includes(2)||(direct&&!history.includes(1))
  const order=step===3?history:step===0?plan.path:[0,step,3]
  const pos=order.indexOf(step)+1,total=order.length
- const labels=[direct?'Share a link':sample?'Explore a sample':'Choose a source','Preview Airbnb access','Paste a listing link','Review your home']
+ const labels=[direct?'Share a link':sample?'Explore a sample':'Choose a source','Preview account access','Paste an event link','Review your event']
  useEffect(()=>{if(previous.current!==step)heading.current?.focus({preventScroll:true});previous.current=step},[step])
  useEffect(()=>{try{window.history.replaceState(null,'','#screen='+steps[step]+'&mode='+mode+'&view='+device+(device==='custom'?'&w='+w+'&h='+h:'')+'&direction='+dir+'&via='+(link?'link':'access'))}catch{}},[mode,device,step,w,h,history,dir])
  useEffect(()=>{if(scroller.current)scroller.current.scrollTop=0},[step,device,dir])
@@ -47,50 +47,50 @@ function Study(){
  const story=mode==='narrative'
  const [ideas,toggleIdeas]=useState(false)
  const board=ideas&&phone
- const paired=story&&!board&&w<740&&host[0]>=710
+ const paired=story&&!board&&w<740&&win[0]>=710
  const sheet=paired?w+Math.max(393,w):w
- const fit=Math.max(.04,Math.min(1,(host[0]- (phone?48:24))/sheet,(host[1]-(phone?110:80))/h))
- const scale=board?Math.max(.04,Math.min(fit,host[0]*.40/w,(host[1]-156)/h)):zoom?1:fit
- // Derive the first request from the host's reply before choosing controls.
+ const fit=Math.max(.04,Math.min(1,(win[0]- (phone?48:24))/sheet,(win[1]-(phone?110:80))/h))
+ const scale=board?Math.max(.04,Math.min(fit,win[0]*.40/w,(win[1]-156)/h)):zoom?1:fit
+ // Derive the first request from the organizer's reply before choosing controls.
  const exchange=[
-  ['Host','I’ve got the listing open on my phone. Can we use that?'],
-  ['Andora','Yes. Could you copy the link you’d send a guest and paste it here?'],
-  ...(error?[['Host','Does that work?'],['Andora','I need the whole address. Try copying it again, starting with https://.']]:[
-  ['Host','Do I need to sign in first?'],
-  ['Andora','No. You can see a preview without connecting anything.'],
-  ['Host','What if I can’t find the link?'],
-  ['Andora','If you’re on Airbnb, I can show you what we’d use from there.']])]
+  ['Organizer','I’ve got the event page open on my phone. Can we use that?'],
+  ['Guide','Yes. Could you copy the link you’d send to attendees and paste it here?'],
+  ...(error?[['Organizer','Does that work?'],['Guide','I need the whole address. Try copying it again, starting with https://.']]:[
+  ['Organizer','Do I need to sign in first?'],
+  ['Guide','No. You can see a preview without connecting anything.'],
+  ['Organizer','What if I can’t find the link?'],
+  ['Guide','If you sell tickets through another service, I can show you what we’d use from there.']])]
  const demo=[
-  ['Host','Before I give you anything, what am I going to get?'],
-  ['Andora','Let me show you. Here’s a made-up listing called Juniper Cottage. It sleeps six in three bedrooms.'],
-  ['Host','And I’d get a chance to check those details?'],
-  ['Andora','Yes. You’d review them first. Want to try with a link or see how it works with Airbnb?']]
- const opening=direct?{talk:exchange,title:'Have your listing handy?',body:'Paste the link you’d send a guest to preview your home. No sign-in needed.',note:'Start with what the host already has. Offer Airbnb only if finding a link is difficult.'}:sample?{talk:demo,title:'See a sample home',body:'This fictional listing shows what you can check before publishing. Try a preview next.',note:'Show the payoff before asking for anything. Check whether the host recognizes this is an example.'}:null
+  ['Organizer','Before I give you anything, what am I going to get?'],
+  ['Guide','Let me show you. Here’s a made-up event called Lantern Walk. It’s an evening walk with 25 places.'],
+  ['Organizer','And I’d get a chance to check those details?'],
+  ['Guide','Yes. You’d review them first. Want to try with a link or see how it works with your ticketing account?']]
+ const opening=direct?{talk:exchange,title:'Have your event page handy?',body:'Paste the link you’d send to attendees to preview your event. No sign-in needed.',note:'Start with what the organizer already has. Offer account access only if finding a link is difficult.'}:sample?{talk:demo,title:'See a sample event',body:'This fictional event shows what you can check before publishing. Try a preview next.',note:'Show the payoff before asking for anything. Check whether the organizer recognizes this is an example.'}:null
  const notes=[
-  'Answer “Do I have to connect Airbnb?” before asking the host to choose. The link is an equally valid way in.',
-  'Name the details Andora can read. Make it clear when access would actually be granted.',
-  'Help the host find the public address a guest would see. If they paste the wrong thing, keep it editable.',
-  'Give the host enough detail to spot a mix-up. What should they do if this is the wrong home?'
+  'Answer “Do I have to connect my ticketing account?” before asking the organizer to choose. The link is an equally valid way in.',
+  'Name the details the app can read. Make it clear when access would actually be granted.',
+  'Help the organizer find the public page attendees see. If they paste the wrong thing, keep it editable.',
+  'Give the organizer enough detail to spot a mix-up. What should they do if this is the wrong event?'
  ]
  const baseTalk=[
-  [['Host','I’ve already written a listing. Do I have to start over?'],
-   ['Andora','No, we can use your existing listing. Is it on Airbnb?'],
-   ['Host','Yes, but can I try this without connecting my account?'],
-   ['Andora','Of course. Just send me the public link. Or I can walk you through what I’d ask Airbnb for first. Which sounds better?']],
-  [['Host','Let’s try Airbnb. What would you need from me?'],
-   ['Andora','Just the listing title, photos and bedroom count.'],
-   ['Host','Will anything change on Airbnb?'],
-   ['Andora','No. I’m only showing you an example. You won’t need to sign in. Want to see what your listing would look like here?']],
-  [['Host','I’ll use a link. Where do I find it?'],
-   ['Andora','Open your listing as a guest would, then copy the address and paste it here. Airbnb, Vrbo and Booking.com all work.'],
-   ...(error?[['Host','Is that enough?'],['Andora','I’m missing the full address. Could you copy the whole link, including https:// at the start?']]:[['Host','And then what happens?'],['Andora','I’ll show you a sample first so you can see which details to check.']])],
-  [['Andora',link?'Here’s an example of what you’d see after sharing a link. Does Casa Marina sound familiar?':'Here’s the Airbnb preview. Does Casa Marina sound familiar?'],
-   ['Host','I look after two homes with that name. Which one is this?'],
-   ['Andora','This one has two bedrooms and sleeps four. Does that match the place you had in mind?'],
-   ['Host','And if it doesn’t?'],
-   ['Andora',link?'We can go back and try another link. Nothing’s been published.':'We can start over and use the link for the exact home you want. Nothing’s been published.']]
+  [['Organizer','I’ve already set up this event somewhere else. Do I have to start over?'],
+   ['Guide','No, we can use what you have. Do you sell tickets through another service?'],
+   ['Organizer','Yes, but can I try this without connecting my account?'],
+   ['Guide','Of course. Just send me the public link. Or I can walk you through what I’d ask your ticketing service for first. Which sounds better?']],
+  [['Organizer','Let’s try the account. What would you need from me?'],
+   ['Guide','Just the event name, date and number of places.'],
+   ['Organizer','Will anything change on the ticketing side?'],
+   ['Guide','No. I’m only showing you an example. You won’t need to sign in. Want to see what your event would look like here?']],
+  [['Organizer','I’ll use a link. Where do I find it?'],
+   ['Guide','Open your event page as an attendee would, then copy the address and paste it here. Any public event page works.'],
+   ...(error?[['Organizer','Is that enough?'],['Guide','I’m missing the full address. Could you copy the whole link, including https:// at the start?']]:[['Organizer','And then what happens?'],['Guide','I’ll show you a sample first so you can see which details to check.']])],
+  [['Guide',link?'Here’s an example of what you’d see after sharing a link. Does Riverside Book Club sound familiar?':'Here’s the preview from your ticketing account. Does Riverside Book Club sound familiar?'],
+   ['Organizer','I run two events with that name. Which one is this?'],
+   ['Guide','This one is on 12 March with 40 places. Does that match the one you had in mind?'],
+   ['Organizer','And if it doesn’t?'],
+   ['Guide',link?'We can go back and try another link. Nothing’s been published.':'We can start over and use the link for the exact event you want. Nothing’s been published.']]
  ][step]
- const talk=step===0&&opening?opening.talk:direct&&step===1?[['Host','I can’t find the link. What would you need from Airbnb?'],...baseTalk.slice(1)]:baseTalk
+ const talk=step===0&&opening?opening.talk:direct&&step===1?[['Organizer','I can’t find the link. What would you need from my ticketing account?'],...baseTalk.slice(1)]:baseTalk
  const actionText=(id,text)=>story?<u>{text}</u>:text
  const act=(id,text,n,primary=true)=><button className={story?'verb':primary?'primary':''} data-ink={id} onClick={()=>go(n)}>{actionText(id,text)}</button>
  const menu=useRef(null)
@@ -107,20 +107,20 @@ function Study(){
   menu.current.open=false;menu.current.querySelector('summary').focus()
  }
  const item=(n,label)=><button key={n} aria-current={step===n?'step':undefined} onClick={()=>jump(n)}><span>{label}</span><span aria-label={seen.has(dir+n)?'Viewed':'Unseen'}>{seen.has(dir+n)?'✓':'○'}</span></button>
- const title=step===0&&opening?opening.title:['How would you like to add your home?','Preview Airbnb access','Add a listing link','Is this your home?'][step]
- const summary=step===0&&opening?opening.body:['Use Airbnb or paste a public link. You can review your home for free before anything goes live.','In this example, Andora reads your listing title, photos and bedroom count. No account will be created.','Use a public link from Airbnb, Vrbo or Booking.com. This preview always uses sample data.','Check the name and bedroom count. This preview hasn’t changed your listing.'][step]
+ const title=step===0&&opening?opening.title:['How would you like to add your event?','Preview account access','Add an event link','Is this your event?'][step]
+ const summary=step===0&&opening?opening.body:['Connect your ticketing account or paste a public link. You can review your event for free before anything goes live.','In this example, the app reads your event name, date and number of places. No account will be created.','Use the public link attendees see. This preview always uses sample data.','Check the name, date and places. This preview hasn’t changed your event.'][step]
  const controls=<>
-      {sample&&step===0&&<div className="property" data-ink="example"><div>Juniper Cottage<small>3 bedrooms · 6 guests</small></div></div>}
-      {sample&&step===0&&<>{act('paste','Try a listing link',2)}{act('connect','Explore Airbnb access',1,false)}</>}
-      {dir==='source'&&step===0&&<>{act('connect','Connect Airbnb',1)}{act('paste','Paste a listing link',2,false)}</>}
-      {step===1&&act('allow','Preview my listing',3)}
+      {sample&&step===0&&<div className="property" data-ink="example"><div>Lantern Walk<small>7 March · 25 places</small></div></div>}
+      {sample&&step===0&&<>{act('paste','Try an event link',2)}{act('connect','Explore account access',1,false)}</>}
+      {dir==='source'&&step===0&&<>{act('connect','Connect ticketing account',1)}{act('paste','Paste an event link',2,false)}</>}
+      {step===1&&act('allow','Preview my event',3)}
       {(step===2||(direct&&step===0))&&<form onSubmit={e=>{e.preventDefault();try{const u=new URL(url);if(!/^https?:$/.test(u.protocol)||!u.hostname.includes('.'))throw Error();go(3)}catch{warn(true)}}}>
-       <label>Listing URL<input data-ink="url" type="text" inputMode="url" value={url} aria-invalid={error} aria-describedby={error?'problem':undefined} onChange={e=>{edit(e.target.value);warn(false)}}/></label>
+       <label>Event URL<input data-ink="url" type="text" inputMode="url" value={url} aria-invalid={error} aria-describedby={error?'problem':undefined} onChange={e=>{edit(e.target.value);warn(false)}}/></label>
        {error&&<p id="problem" role="alert" className="error">Enter the full link, starting with https://.</p>}
-       <button className={story?"verb":"primary"} data-ink="preview">{actionText("preview","Preview listing")}</button>
+       <button className={story?"verb":"primary"} data-ink="preview">{actionText("preview","Preview event")}</button>
       </form>}
       {direct&&step===0&&act('connect','I can’t find my link',1,false)}
-      {step===3&&<>{!story&&<div className="property" data-ink="property"><svg viewBox="0 0 44 44" width="42" height="42" aria-label="Home"><path fill="none" stroke="currentColor" strokeWidth="2" d="M3 21 22 6 41 21M8 18V38H36V18M18 38V25H26V38"/></svg><div>Casa Marina<small>2 bedrooms · 4 guests</small></div></div>}{act('reset','Start again',0)}</>}
+      {step===3&&<>{!story&&<div className="property" data-ink="property"><svg viewBox="0 0 44 44" width="42" height="42" aria-label="Event"><path fill="none" stroke="currentColor" strokeWidth="2" d="M6 10H38V38H6ZM6 18H38M14 5V13M30 5V13M13 25H19V31H13Z"/></svg><div>Riverside Book Club<small>12 March · 40 places</small></div></div>}{act('reset','Start again',0)}</>}
       {step>0&&act('back','Back',-1,false)}
  </>
  const viewportLabel=phone?'iPhone':device==='desktop'?'Desktop':w+' × '+h
@@ -134,7 +134,7 @@ function Study(){
     <summary>Steps <span>{pos}/{total} · {plan.label}</span>⌄</summary>
     <div className="jump">
      <b>Direction · opens at step 1</b>
-     {Object.entries(directions).map(([id,d])=><button key={id} aria-pressed={dir===id} onClick={()=>{setDir(id);edit('https://www.vrbo.com/123456');jump(0)}}>{d.label}</button>)}
+     {Object.entries(directions).map(([id,d])=><button key={id} aria-pressed={dir===id} onClick={()=>{setDir(id);edit('https://tickets.example.com/e/riverside-book-club');jump(0)}}>{d.label}</button>)}
      <b>Main path</b>
      {plan.path.map((n,i)=>item(n,(i+1)+'   '+labels[n]))}
      <b>Alternate step</b>{dir==='source'?item(2,labels[2]):item(1,labels[1])}
@@ -173,19 +173,19 @@ function Study(){
       <div className="chapter" data-ink="progress">Page copy · 0{pos} / 0{total}</div>
       <h1 tabIndex={-1} ref={heading} data-ink="title">{title}</h1>
       <p data-ink="summary">{summary}</p>
-      {step===3&&<p data-ink="property"><strong>Casa Marina</strong><br/>2 bedrooms · 4 guests</p>}
+      {step===3&&<p data-ink="property"><strong>Riverside Book Club</strong><br/>12 March · 40 places</p>}
       {controls}
       <small data-ink="sample">Sample data only. No accounts will be connected.</small>
       <aside className="intent" aria-label="Design notes">
        <div data-ink="copy-intent"><strong>Copy intent</strong> {step===0&&opening?opening.note:notes[step]}</div>
-       {step===3&&<div data-ink="image-intent"><strong>Image intent</strong> Help the host recognize the right home at a glance, even if two listings share a name. A distinctive entrance could do that.</div>}
+       {step===3&&<div data-ink="image-intent"><strong>Image intent</strong> Help the organizer recognize the right event at a glance, even if two events share a name. A distinctive cover image could do that.</div>}
       </aside>
      </article>
      {!board&&<aside className="dialogue" aria-label="In conversation">
 
-      {talk.map(([who,line],i)=><div className={who==='Host'?'customer':'guide'} key={i} data-ink={'dialogue-'+dir+'-'+steps[step]+'-'+(step===3&&link?'link-':error?'fix-':'')+i}><p><span className="sr">{who} — </span>{line}</p></div>)}
+      {talk.map(([who,line],i)=><div className={who==='Organizer'?'customer':'guide'} key={i} data-ink={'dialogue-'+dir+'-'+steps[step]+'-'+(step===3&&link?'link-':error?'fix-':'')+i}><p><span className="sr">{who} — </span>{line}</p></div>)}
      </aside>}
-    </div>:<><div className="steps"><div className="stepBrand">Andora AI</div><ol>{order.map(n=>labels[n]).map((label,i)=><li key={i} aria-current={i===pos-1?'step':undefined}>{label}</li>)}</ol></div><div className="panel">
+    </div>:<><div className="steps"><div className="stepBrand">Example app</div><ol>{order.map(n=>labels[n]).map((label,i)=><li key={i} aria-current={i===pos-1?'step':undefined}>{label}</li>)}</ol></div><div className="panel">
      <div className="meta" data-ink="progress">Step &nbsp; 0{pos} of 0{total}</div>
      <section key={step} className={'step'+(step<previous.current?' back':'')}>
       <h1 ref={heading} tabIndex={-1} data-ink="title">{title}</h1>
