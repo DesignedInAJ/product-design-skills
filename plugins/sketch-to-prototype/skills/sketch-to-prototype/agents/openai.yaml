@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sketch to Prototype"
+  short_description: "Create narrative, wireframe and full-fidelity prototypes"
+  default_prompt: "Use $sketch-to-prototype to build or revise this flow in mobile and desktop views with Pencil and voice review. Include Narrative, Wireframe and Full unless I specify a subset."

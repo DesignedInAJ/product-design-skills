@@ -1,0 +1,54 @@
+/* Scope to a review surface. Never inject into an existing product theme. */
+.stp{--paper:#f5f5f5;--surface:#fff;--ink:#181818;--muted:#565656;--line:#cecece;--action:#202020;--on:#fff;--focus:#191919;--radius:6px;--gutter:clamp(20px,5vw,56px);--ease:160ms;--heading:600 clamp(28px,4vw,38px)/1.14 system-ui,sans-serif;
+ color:var(--ink);background:var(--paper);font:400 16px/1.5 system-ui,sans-serif}
+.stp[data-fidelity=full]{--paper:#f5f6fa;--surface:#ffffff;--ink:#15132b;--muted:#52555e;--line:#dfe2ea;--action:#1f5fcc;--on:#ffffff;--focus:#4894ff;--radius:9px;--ease:190ms;--heading:500 clamp(32px,4.6vw,46px)/1.06 Georgia,serif}
+.stp *{box-sizing:border-box}
+.stp .panel{max-width:540px;margin:auto;padding:clamp(22px,5vw,44px);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.stp h1{font:var(--heading);letter-spacing:-.035em;margin:16px 0 12px;text-wrap:balance}
+.stp p{margin:0 0 24px;color:var(--muted);max-width:52ch}
+.stp small{display:block;font:500 13px/1.45 system-ui;color:var(--muted)}
+.stp .meta{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.stp :is(button,input){font:inherit;color:inherit;min-height:46px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:11px 16px;width:100%;margin:6px 0}
+.stp button{font-weight:600;cursor:pointer;transition:background-color var(--ease),transform var(--ease)}
+.stp button.primary{background:var(--action);color:var(--on);border-color:var(--action)}
+.stp button:hover{filter:brightness(.96)}
+.stp button:active{transform:translateY(1px)}
+.stp button:disabled{opacity:.6;cursor:default}
+.stp :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.stp [aria-invalid=true]{border:2px solid currentColor}
+.stp .error{font-weight:600;margin:4px 0 16px}
+.stp[data-fidelity=full] .panel{box-shadow:0 10px 32px #22281509}
+.stp .step{animation:advance var(--ease) ease-out}
+.stp .step.back{animation-name:retreat}
+@keyframes advance{from{transform:translateX(8px);opacity:.35}}
+@keyframes retreat{from{transform:translateX(-8px);opacity:.35}}
+@media(prefers-reduced-motion:reduce){.stp .step,.stp button{transition:none;animation:none;transform:none}}
+
+
+main.stp[data-fidelity=narrative]{display:grid;grid-template-columns:100%;align-items:stretch;background:white;padding:0;color:#212229;font:400 clamp(17px,1.53cqw,22px)/1.5 system-ui;container-type:inline-size}
+.reading{display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
+[data-paired=yes] .reading{grid-template-columns:1fr 1fr}
+.reading>aside,.reading>article{min-width:0;padding:clamp(26px,4cqw,64px) clamp(20px,3.7cqw,58px)}
+.reading .chapter{font:650 .72em/1.45 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#63646a;margin-bottom:2.3em}
+main.stp[data-fidelity=narrative] h1{font:normal 1.8em/1.13 Georgia,serif;letter-spacing:-.027em;margin:0 0 .55em;text-wrap:pretty}
+.reading p{margin:0 0 1em;color:inherit}
+.script button.verb{display:block;text-align:left;background:none;color:#006354;font:600 1em/1.5 system-ui;min-height:44px;padding:.45em 0;border:0;margin:0}
+.script .verb:hover u{text-decoration-thickness:2px}
+.script u{text-underline-offset:.2em}
+.script label,.script input{color:#5738a4}
+.script label{font-weight:600}
+.script input{font-weight:400;border:0;border-radius:0;border-bottom:1px solid currentColor;padding:4px 0;margin-bottom:.7em}
+.script .error{color:#a52a18}
+.script small{font:400 .81em/1.5 system-ui;margin-top:1.3em;color:#5e6066}
+.intent{border-top:1px solid #dedee2;margin-top:2.2em;padding-top:1.3em;font:italic .91em/1.5 Georgia,serif;color:#595e69}
+.intent div+div{margin-top:1em}
+.intent strong{display:block;margin-bottom:.27em;font:600 .86em/1.4 system-ui}
+
+.stage:has([data-fidelity=narrative]) .frame{background:transparent;box-shadow:none}
+main.stp[data-fidelity=narrative]{background:transparent}
+.reading .script{background:white;box-shadow:0 1px 5px #15132b14}
+.reading .dialogue{text-align:right;background:transparent;padding-inline-end:1em}
+.dialogue p{font:normal 1.14em/1.43 Georgia,serif;margin:0 0 1.28em;color:#1649a5}
+.dialogue .customer p{color:#573170;font-style:italic}
+.dialogue div:last-child p{margin-bottom:0}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}

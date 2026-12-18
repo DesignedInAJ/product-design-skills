@@ -1,0 +1,20 @@
+{
+  "name": "design-skills",
+  "interface": {
+    "displayName": "Design Skills"
+  },
+  "plugins": [
+    {
+      "name": "sketch-to-prototype",
+      "source": {
+        "source": "local",
+        "path": "./plugins/sketch-to-prototype"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

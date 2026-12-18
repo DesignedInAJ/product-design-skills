@@ -1,0 +1,34 @@
+{
+  "name": "sketch-to-prototype",
+  "version": "1.0.0",
+  "description": "Turn narrated recordings, voice review ZIPs, ink logs and sketches into design directions, clickable flows and PNG review boards.",
+  "author": {
+    "name": "Design team"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "prototype",
+    "wireframe",
+    "design-review",
+    "sketch",
+    "ux"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Sketch to Prototype",
+    "shortDescription": "Create narrative, wireframe and full-fidelity prototypes",
+    "longDescription": "Turns narrated screen recordings, browser voice review ZIPs, timed ink logs, Concepts sketches and annotated review boards into design directions, working mobile and desktop flows in Narrative, Wireframe and Full fidelity, and versioned PNG boards for iPad review.",
+    "developerName": "Design team",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Build this flow from my recording",
+      "Revise the prototype from this review ZIP",
+      "Wireframe only: sketch this onboarding flow"
+    ]
+  }
+}

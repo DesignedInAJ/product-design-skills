@@ -1,0 +1,27 @@
+# Build output
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Never commit review inputs or outputs: recordings, voice ZIPs, ink logs, grounding notes
+*.mov
+*.mp4
+*.m4a
+*.webm
+*.wav
+*.mkv
+*.voice.*
+review*.zip
+review*.json
+aligned.json
+grounding.json
+recordings/
+exports/
+reviews/
+
+# Credentials
+.env
+*.pem
+*.key
+credentials.json

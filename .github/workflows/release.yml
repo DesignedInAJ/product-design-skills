@@ -1,0 +1,46 @@
+name: Validate and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["*-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate marketplace and plugins
+        run: python3 tools/validate.py ${{ startsWith(github.ref, 'refs/tags/') && format('--tag {0}', github.ref_name) || '' }}
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build download
+        id: build
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          plugin="${TAG%-v*}"
+          echo "zip=$(python3 tools/package.py "$plugin")" >> "$GITHUB_OUTPUT"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" "${{ steps.build.outputs.zip }}" \
+            --title "$TAG" \
+            --notes "See CHANGELOG.md for changes, compatibility and migration steps. Import the attached ZIP as a skill to update a copy on an independent account."
