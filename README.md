@@ -2,6 +2,8 @@
 
 Versioned design skills, published as plugins from one GitHub-backed marketplace. `main` is what users get, so keep it stable.
 
+**Changing a plugin or skill?** Read [docs/MAINTAINING.md](docs/MAINTAINING.md) first. Agents included.
+
 | Plugin | Version | What it does |
 | --- | --- | --- |
 | `sketch-to-prototype` | 1.0.0 | Turns narrated recordings, voice review ZIPs, ink logs and sketches into design directions, clickable mobile and desktop flows in Narrative, Wireframe and Full fidelity, and PNG review boards. |
@@ -17,8 +19,11 @@ product-design-skills/
 │       └── skills/sketch-to-prototype/   # SKILL.md, agents/, assets/, references/, scripts/
 ├── tools/
 │   ├── validate.py                       # run before every merge and tag
-│   └── package.py                        # builds the downloadable ZIP
-├── .github/workflows/release.yml         # validates PRs; on a tag, publishes the ZIP
+│   ├── package.py                        # builds the downloadable ZIP
+│   ├── build-study.sh                    # rebuilds the demo study.html from Example.jsx
+│   └── test_study.py                     # clicks through the demo in every mode
+├── docs/MAINTAINING.md                   # how to change, verify and release a plugin
+├── .github/workflows/release.yml         # validates PRs; on a release tag, attaches the ZIP
 └── CHANGELOG.md
 ```
 
