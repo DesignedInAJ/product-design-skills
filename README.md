@@ -1,4 +1,4 @@
-# design-skills
+# product-design-skills
 
 Versioned design skills, published as plugins from one GitHub-backed marketplace. `main` is what users get, so keep it stable.
 
@@ -9,7 +9,7 @@ Versioned design skills, published as plugins from one GitHub-backed marketplace
 ## Layout
 
 ```text
-design-skills/
+product-design-skills/
 ├── .agents/plugins/marketplace.json      # catalog the workspace imports
 ├── plugins/
 │   └── sketch-to-prototype/
