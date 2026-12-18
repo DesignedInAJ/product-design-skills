@@ -43,7 +43,7 @@ Add another plugin only when it is useful on its own. Keep plugin names and mark
    git push origin sketch-to-prototype-v1.0.1
    ```
 
-   The workflow checks the tag against the plugin version, builds the ZIP and creates the GitHub Release.
+   The workflow checks the tag against the plugin version, builds the ZIP and creates the GitHub Release. You can also start a release from GitHub's **Releases → Draft a new release** page: create the tag there on `main` and publish, and the workflow attaches the ZIP.
 6. Wait for the daily sync or ask an admin for **Sync now**, check the import report, and confirm the change from an existing pilot installation. Running sessions may keep the old version until restarted; prototypes generated earlier keep their original code.
 
 **Rollback.** An invalid import leaves the last working version in place; read the sync report. For a valid release that regresses, revert the change on a branch, bump the patch version, rerun the checks, merge, tag and sync. Never move or delete an earlier tag.

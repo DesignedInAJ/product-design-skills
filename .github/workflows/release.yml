@@ -1,46 +1,68 @@
 name: Validate and release
 
+# Releases start either from a pushed tag (git push origin <plugin>-v<version>)
+# or from GitHub's "Draft a new release" page with a new tag of that form on main.
+# Either way the job validates the tag and attaches the skill ZIP to the release.
 on:
   pull_request:
   push:
     branches: [main]
     tags: ["*-v*"]
+  release:
+    types: [published]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || github.ref_name }}
+
+env:
+  TAG: ${{ github.event.release.tag_name || github.ref_name }}
+  IS_RELEASE: ${{ github.event_name == 'release' || startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Validate marketplace and plugins
-        run: python3 tools/validate.py ${{ startsWith(github.ref, 'refs/tags/') && format('--tag {0}', github.ref_name) || '' }}
+        run: |
+          if [ "$IS_RELEASE" = "true" ]; then
+            python3 tools/validate.py --tag "$TAG"
+          else
+            python3 tools/validate.py
+          fi
 
   release:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
     needs: validate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Build download
         id: build
-        env:
-          TAG: ${{ github.ref_name }}
         run: |
           plugin="${TAG%-v*}"
           echo "zip=$(python3 tools/package.py "$plugin")" >> "$GITHUB_OUTPUT"
-      - name: Publish GitHub Release
+      - name: Attach to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" "${{ steps.build.outputs.zip }}" \
-            --title "$TAG" \
-            --notes "See CHANGELOG.md for changes, compatibility and migration steps. Import the attached ZIP as a skill to update a copy on an independent account."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${{ steps.build.outputs.zip }}" --clobber
+          else
+            gh release create "$TAG" "${{ steps.build.outputs.zip }}" \
+              --title "$TAG" \
+              --notes "See CHANGELOG.md for changes, compatibility and migration steps. Import the attached ZIP as a skill to update a copy on an independent account."
+          fi
